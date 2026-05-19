@@ -2,11 +2,13 @@ import { db } from '../lib/supabase-db.js';
 
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
+import {useBreakpoints} from '../components/styling/useBreakpoints.js'
 
 export default function Layout() {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const isDesktop = useBreakpoints("sm");
 
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
   useEffect(() => {
@@ -32,36 +34,40 @@ export default function Layout() {
           </Link>
 
           {/* Desktop */}
-          <nav style={{ display: "flex", gap: "4px" }} className="hidden md:flex">
-            {navLinks.map(l => (
-              <Link key={l.to} to={l.to} style={{
-                padding: "8px 20px", borderRadius: "2rem", fontWeight: 700, fontSize: "15px", textDecoration: "none",
-                background: isActive(l.to) ? "#2E8B57" : "transparent",
-                color: isActive(l.to) ? "#fff" : "#2E8B57",
-                transition: "background 0.15s",
-              }}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+          {isDesktop && 
+            <nav style={{ display: "flex", gap: "4px" }} className="hidden md:flex">
+              {navLinks.map(l => (
+                <Link key={l.to} to={l.to} style={{
+                  padding: "8px 20px", borderRadius: "2rem", fontWeight: 700, fontSize: "15px", textDecoration: "none",
+                  background: isActive(l.to) ? "#2E8B57" : "transparent",
+                  color: isActive(l.to) ? "#fff" : "#2E8B57",
+                  transition: "background 0.15s",
+                }}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          }
 
           {/* Mobile CTA */}
           <Link to="/tutoring" className="md:hidden btn-primary" style={{ height: "40px", padding: "0 18px", fontSize: "14px", boxShadow: "3px 3px 0 #1A5C3A" }}>
             Book Now
           </Link>
         </div>
-        {/* Mobile full nav */}
-        <div className="md:hidden" style={{ borderTop: "2px dashed #A8D5B5", padding: "10px 20px", display: "flex", gap: "8px" }}>
-          {navLinks.map(l => (
-            <Link key={l.to} to={l.to} style={{
-              flex: 1, textAlign: "center", padding: "10px 0", borderRadius: "1rem", fontWeight: 700, fontSize: "14px", textDecoration: "none",
-              background: isActive(l.to) ? "#2E8B57" : "#E8F5EC",
-              color: isActive(l.to) ? "#fff" : "#1A5C3A",
-            }}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
+        {/* Mobile full nav */} 
+        {!isDesktop && 
+          <div className="md:hidden" style={{ borderTop: "2px dashed #A8D5B5", padding: "10px 20px", display: "flex", gap: "8px" }}>
+            {navLinks.map(l => (
+              <Link key={l.to} to={l.to} style={{
+                flex: 1, textAlign: "center", padding: "10px 0", borderRadius: "1rem", fontWeight: 700, fontSize: "14px", textDecoration: "none",
+                background: isActive(l.to) ? "#2E8B57" : "#E8F5EC",
+                color: isActive(l.to) ? "#fff" : "#1A5C3A",
+              }}>
+                {l.label}
+              </Link>
+            ))}
+          </div> 
+        }
       </header>
 
       <main style={{ flex: 1 }}><Outlet /></main>
