@@ -37,6 +37,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
+      
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/resources" element={<Resources />} />
